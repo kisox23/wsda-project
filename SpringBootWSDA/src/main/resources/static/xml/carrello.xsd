@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xlmns:xs="http://w3.org/2001/XMLSchema">
+
+  <xs:element name="carrello">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="elemento" maxOccurs="unbounded" minOccurs="0"/>
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="idProdotto" type="xs:positiveInteger"/>
+            <xs:element name="nome" type="xs:string"/>
+            <xs:element name="prezzoUnita" type="xs:decimal"/>
+            <xs:element name="quantita" type="xs:positiveIngeger"/>
+            <xs:element name="immagine" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+</xs:schema>

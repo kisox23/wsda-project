@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<prodotti categoria="elettronica"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="prodotti.xsd">
+
+    <prodotto>
+        <id>101</id>
+        <nome>Smartphone Pro Max</nome>
+        <descrizione>Smartphone avanzato con display OLED da 6.7 pollici e tripla fotocamera.</descrizione>
+        <prezzo>999.99</prezzo>
+        <marca>TechCorp</marca>
+        <immagine>images/phone.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+
+    <prodotto>
+        <id>102</id>
+        <nome>Cuffie Wireless ANC</nome>
+        <descrizione>Cuffie Bluetooth con cancellazione attiva del rumore e 30 ore di autonomia.</descrizione>
+        <prezzo>149.50</prezzo>
+        <marca>SoundMaster</marca>
+        <immagine>images/headset.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+
+    <prodotto>
+        <id>103</id>
+        <nome>Laptop UltraSlim 15</nome>
+        <descrizione>Notebook leggero con processore i7, 16GB RAM e SSD da 512GB.</descrizione>
+        <prezzo>849.00</prezzo>
+        <marca>CompTech</marca>
+        <immagine>images/laptop.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+
+    <prodotto>
+        <id>104</id>
+        <nome>Smartwatch Sport</nome>
+        <descrizione>Orologio intelligente con monitoraggio cardio, GPS integrato e impermeabilità.</descrizione>
+        <prezzo>199.99</prezzo>
+        <marca>FitTech</marca>
+        <immagine>images/smartwatch.jpg</immagine>
+        <disponibilita>Esaurito</disponibilita>
+    </prodotto>
+
+    <prodotto>
+        <id>105</id>
+        <nome>Monitor Gaming 4K</nome>
+        <descrizione>Monitor 27 pollici 4K HDR con frequenza di aggiornamento a 144Hz.</descrizione>
+        <prezzo>389.90</prezzo>
+        <marca>ViewPro</marca>
+        <immagine>images/monitor.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+
+</prodotti>

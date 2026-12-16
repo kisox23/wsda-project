@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<carrello xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:noNamespaceSchemaLocation="carrello.xsd">
+  <elemento>
+    <idProdotto>101</idProdotto>
+    <nome>Smartphone Pro Max</nome>
+    <prezzoUnitario>999.99</prezzoUnitario>
+    <quantita>1</quantita>
+    <immagine>images/smartphone.jpg</immagine>
+  </elemento>
+
+  <elemento>
+    <idProdotto>102</idProdotto>
+    <nome>Cuffie Wireless ANC</nome>
+    <prezzoUnitario>149.50</prezzoUnitario>
+    <quantita>2</quantita>
+    <immagine>images/cuffie.jpg</immagine>
+  </elemento>
+
+ </carrello>

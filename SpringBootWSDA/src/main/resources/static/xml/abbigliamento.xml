@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<prodotti categoria="abbigliamento"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="prodotti.xsd">
+
+    <prodotto>
+        <id>301</id>
+        <nome>Giacca Impermeabile Sportiva</nome>
+        <descrizione>Giacca antivento traspirante ideale per l'autunno e l'escursionismo.</descrizione>
+        <prezzo>79.99</prezzo>
+        <marca>OutdoorLife</marca>
+        <immagine>images/jacket.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+
+    <prodotto>
+        <id>302</id>
+        <nome>T-Shirt Cotone Biologico</nome>
+        <descrizione>Maglietta unisex a maniche corte in 100% cotone organico.</descrizione>
+        <prezzo>19.90</prezzo>
+        <marca>EcoWear</marca>
+        <immagine>images/tshirt.png</immagine>
+        <disponibilita>Esaurito</disponibilita>
+    </prodotto>
+
+    <prodotto>
+        <id>303</id>
+        <nome>Jeans Regular Fit</nome>
+        <descrizione>Pantaloni jeans classici in denim resistente con cuciture rinforzate.</descrizione>
+        <prezzo>59.00</prezzo>
+        <marca>DenimCo</marca>
+        <immagine>images/jeans.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+
+    <prodotto>
+        <id>304</id>
+        <nome>Sneakers Casual</nome>
+        <descrizione>Scarpe sportive leggere e comode per l'uso quotidiano.</descrizione>
+        <prezzo>89.90</prezzo>
+        <marca>UrbanStep</marca>
+        <immagine>images/sneakers.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+
+    <prodotto>
+        <id>305</id>
+        <nome>Cappello in Lana</nome>
+        <descrizione>Berretto caldo e confortevole in maglia elastica per l'inverno.</descrizione>
+        <prezzo>15.00</prezzo>
+        <marca>WinterStyle</marca>
+        <immagine>images/hat.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+
+</prodotti>

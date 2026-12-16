@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carrello Infoculture</title>
+    <link href="css/style.css" rel="stylesheet">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/cart.js" defer defer></script>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="logo-container">
+        <h1 class="shop-title">Infoculture</h1>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="cart-link">← Torna al catalogo</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h2 class="page-title">Il tuo carrello</h2>
+      <section id="carrello-container" class="cart-section">
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>Prodotto</th>
+              <th>Prezzo unitario</th>
+              <th>Quantità</th>
+              <th>Subtotale</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="carrello-tbody"></tbody>
+        </table>
+      </section>
+
+      <section id="carrello-summary" class="cart-summary">
+        <div class="summary-box">
+          <h3>Riepilogo ordine</h3>
+          <p class="summary-total">Totale: <span id="totale-complessivo">€0.00</span></p>
+          <button id="btn-checkout" class="btn btn-primary">Procedi al checkout</button>
+        </div>
+      </section>
+
+      <div id="cart-empty-msg" class="no-results hidden">
+        Il tuo carrello è vuoto. <a href="index.html">Torna al catalogo</a> per aggiungere prodotti.
+      </div>
+    </main>
+  </body>
+</html>

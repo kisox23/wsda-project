@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Infoculture</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/prodotti.js" defer></script>
+</head>
+<body>
+  <!-- intestazione della pagina-->
+  <header class="navbar">
+    <div class="logo-container">
+        <h1 class="shop-title">Benvenuto su Infoculture!</h1>
+    </div>
+    <nav class="nav-links">
+      <a href="orders.html" class="cart-link">
+      📋 I miei ordini
+      </a>
+      <a href="cart.html" class="cart-link">
+      🛒 Carrello <span id="cart-count-badge" class="badge">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- barra dei filtri e ricerca -->
+    <section class="controls-bar">
+      <div class="controls-group">
+        <label for="select-category">Categoria:</label>
+        <select id="select-category">
+          <option value="elettronica">Elettronica</option>
+          <option value="libri">Libri</option>
+          <option value="abbigliamento">Abbigliamento</option>
+        </select>
+      </div>
+
+      <div class="controls-group">
+        <label for="input-search">Cerca:</label>
+        <input type="text" id="input-search" placeholder="Nome, marca, descrizione...">
+      </div>
+
+      <div class="controls-group">
+        <label for="select-order">Ordina per:</label>
+        <select id="select-order">
+          <option value="prezzo-crescente">Prezzo crescente</option>
+          <option value="prezzo-decrescente">Prezzo discendente</option>
+          <option value="nome-ascendente">A-Z</option>
+          <option value="nome-discendente">Z-A</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- mostra i prodotti dinamicamente -->
+    <section id="prodotti-grid" class="grid-container"></section>
+    <div id="no-results" class="no-results hidden">Nessuna corrispondenza con la ricerca</div>
+  </main>
+
+    <!-- finestra modale per vedere i dettagli de prodotti -->
+    <div id="modal-dettagli" class="modal-overlay hidden">
+      <div class="modal-content">
+          <button class="modal-close-btn" id="modal-close">&times;</button>
+          <div class="modal-body">
+            <img id="modal-img" src="" alt="Immagine prodotto" class="modal-image">
+            <div class="modal-info">
+              <h2 class="modal-title"></h2>  
+              <p class="modal-brand" id="modal-brand"></p>
+              <p class="modal-desc" id="modal-desc"></p>
+              <p class="modal-price" id="modal-price"></p>
+              <p class="modal-status" id="modal-status"></p>
+              <button id="modal-add-btn" class="btn btn-primary">Aggiungi al carrello</button>
+            </div>
+          </div>
+      </div>
+    </div>
+
+</body>
+</html>

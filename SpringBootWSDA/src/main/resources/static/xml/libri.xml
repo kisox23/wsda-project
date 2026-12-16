@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<prodotti categoria="libri"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="prodotti.xsd">
+
+    <prodotto>
+        <id>201</id>
+        <nome>Guida Completa a JavaScript e jQuery</nome>
+        <descrizione>Manuale pratico per padroneggiare la programmazione frontend e AJAX.</descrizione>
+        <prezzo>34.90</prezzo>
+        <marca>Edizioni Web</marca>
+        <immagine>images/libro-js.png</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+
+    <prodotto>
+        <id>202</id>
+        <nome>Architetture Software e XML</nome>
+        <descrizione>Testo universitario dedicato alla modellazione e validazione dati sul web.</descrizione>
+        <prezzo>42.00</prezzo>
+        <marca>Academic Press</marca>
+        <immagine>images/libro-arch.png</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+
+    <prodotto>
+        <id>203</id>
+        <nome>Il Signore degli Anelli</nome>
+        <descrizione>Edizione illustrata della celebre trilogia fantasy epica.</descrizione>
+        <prezzo>29.99</prezzo>
+        <marca>Bompiani</marca>
+        <immagine>images/libro-lotr.jpg</immagine>
+        <disponibilita>Esaurito</disponibilita>
+    </prodotto>
+
+    <prodotto>
+        <id>204</id>
+        <nome>Design Patterns per il Web</nome>
+        <descrizione>Guida ai pattern architetturali MVC e client-server moderni.</descrizione>
+        <prezzo>39.50</prezzo>
+        <marca>TechBooks</marca>
+        <immagine>images/libro-pd.png</immagine>
+        <disponibilita>Esaurito</disponibilita>
+    </prodotto>
+
+    <prodotto>
+        <id>205</id>
+        <nome>Storia del Web Design</nome>
+        <descrizione>Un viaggio nell'evoluzione delle interfacce grafiche da HTML1 ad oggi.</descrizione>
+        <prezzo>22.00</prezzo>
+        <marca>HistoryPress</marca>
+        <immagine>images/libro-history.jpg</immagine>
+        <disponibilita>Disponibile</disponibilita>
+    </prodotto>
+
+</prodotti>

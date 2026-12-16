@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechShop - I miei Ordini</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/orders.js" defer></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-container">
+            <h1 class="store-title">TechShop</h1>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="cart-link">← Catalogo</a>
+            <a href="cart.html" class="cart-link">🛒 Carrello</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2 class="page-title">Storico Ordini</h2>
+
+        <section id="ordini-list">
+            <!-- Gli ordini verranno generati dinamicamente da ordini.js -->
+        </section>
+
+        <div id="orders-empty-msg" class="no-results hidden">
+            Non hai ancora effettuato nessun ordine. <a href="index.html">Vai al catalogo</a>.
+        </div>
+    </main>
+
+</body>
+</html>

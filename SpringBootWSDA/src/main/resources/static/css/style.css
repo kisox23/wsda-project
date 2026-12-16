@@ -1,0 +1,69 @@
+/* --- Layout e generici --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: sans-serif; background: #f4f6f9; color: #333; line-height: 1.5; }
+.container { max-width: 1200px; margin: 20px auto; padding: 0 15px; }
+.hidden { display: none !important; }
+
+/* --- Navbar e controlli --- */
+.navbar, .controls-bar, .card-footer, .qty-controls, .cart-item-info { display: flex; align-items: center; }
+.navbar { justify-content: space-between; background: #1a73e8; color: #fff; padding: 15px 20px; }
+.cart-link { color: #fff; text-decoration: none; font-weight: bold; background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 15px; }
+.badge { background: #ff3b30; color: #fff; padding: 2px 6px; border-radius: 50%; font-size: 0.8rem; }
+.nav-links { display: flex; gap: 12px; }
+
+.controls-bar { flex-wrap: wrap; gap: 15px; background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+.control-group { display: flex; flex-direction: column; flex: 1; min-width: 180px; }
+.control-group label { font-size: 0.85rem; font-weight: bold; margin-bottom: 4px; }
+.control-group select, .control-group input { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+
+/* --- Griglia prodotti e schede --- */
+.grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.card { background: #fff; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: 0.2s ease;}
+.card-img { width: 100%; height: 160px; object-fit: cover; background: #ffffff; }
+.card-content { padding: 15px; display: flex; flex-direction: column; flex-grow: 1; }
+.card-brand { font-size: 0.8rem; color: #777; text-transform: uppercase; }
+.card-title { font-size: 1.1rem; margin: 4px 0; }
+.card-desc { font-size: 0.85rem; color: #555; margin-bottom: 10px; }
+.card-footer { justify-content: space-between; margin-top: auto; padding-top: 10px; border-top: 1px solid #eee; }
+.card-price, .item-subtotal { font-weight: bold; color: #1a73e8; }
+.status-tag { font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+.status-tag.Disponibile { background: #e6f4ea; color: #137333; }
+.status-tag.Esaurito, .Esaurito { background: rgba(0,0,0,0.15); color: #c5221f; pointer-events: none;}
+/* -> Piccola animazione per le card :) */ 
+.card:hover { transform: translateY(-4px);}
+
+/* --- Pulsanti e messaggi --- */
+.btn { padding: 8px 12px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; }
+.btn-primary { background: #1a73e8; color: #fff; }
+.btn-secondary { background: #e0e0e0; color: #333; }
+.btn-delete { background: #ff3b30; color: #fff; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
+.btn-qty { width: 26px; height: 26px; border: 1px solid #ddd; background: #eee; border-radius: 4px; cursor: pointer; }
+.qty-value { padding: 8px; }
+.no-results { text-align: center; padding: 30px; background: #fff; border-radius: 8px; }
+
+/* --- Stile finestra modale --- */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background: #fff; border-radius: 8px; width: 90%; max-width: 600px; padding: 20px; position: relative; }
+.modal-close-btn { position: absolute; top: 10px; right: 15px; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+.modal-body { display: flex; gap: 15px; margin-top: 10px; }
+.modal-image, .modal-info { width: 50%; }
+.modal-image { object-fit: cover; border-radius: 6px; }
+.modal-brand { color: #888; }
+.modal-price { font-size: 1.3rem; font-weight: 600; color: blue; }
+
+/* --- Stile carrello --- */
+.page-title { margin-bottom: 15px; }
+.cart-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; margin-bottom: 20px; }
+.cart-table th, .cart-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+.cart-table th { background: #f8f9fa; }
+.cart-item-thumb { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; }
+.cart-summary { display: flex; justify-content: flex-end; }
+.summary-box { background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #ddd; width: 300px; }
+.summary-total { margin: 10px 0; font-size: 1.1rem; font-weight: bold; }
+.summary-total span { color: #1a73e8; }
+
+/* --- per responsiveness mobile --- */
+@media (max-width: 600px) {
+    .modal-body { flex-direction: column; }
+    .modal-image, .modal-info { width: 100%; }
+}
