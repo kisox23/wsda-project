@@ -1,6 +1,5 @@
 $(document).ready(function () {
 
-    // Carica il carrello dal database tramite Spring Boot
     caricaCarrello();
 
     function caricaCarrello() {
@@ -21,13 +20,13 @@ $(document).ready(function () {
     function renderizzaCarrelloDaXml(xml) {
         const elementiCarrello = [];
 
-        $(xml).find("elemento").each(function () {
+        $(xml).find("element").each(function () {
             elementiCarrello.push({
-                idProdotto: parseInt($(this).find("idProdotto").text()),
-                nome: $(this).find("nome").text(),
-                prezzoUnitario: parseFloat($(this).find("prezzoUnitario").text()),
-                quantita: parseInt($(this).find("quantita").text()),
-                immagine: $(this).find("immagine").text()
+                idProdotto: parseInt($(this).find("product_id").text()),
+                nome: $(this).find("name").text(),
+                prezzoUnitario: parseFloat($(this).find("unit_price").text()),
+                quantita: parseInt($(this).find("quantity").text()),
+                immagine: $(this).find("image").text()
             });
         });
 
@@ -81,14 +80,12 @@ $(document).ready(function () {
         $("#totale-complessivo").text("€ " + totaleComplessivo.toFixed(2));
     }
 
-    // Incrementa quantità (+1)
     $("#carrello-tbody").on("click", ".btn-plus", function () {
         const idProdotto = $(this).data("id");
         const nuovaQty = parseInt($(this).data("qty")) + 1;
         aggiornaQuantitaServer(idProdotto, nuovaQty);
     });
 
-    // Decrementa quantità (-1)
     $("#carrello-tbody").on("click", ".btn-minus", function () {
         const idProdotto = $(this).data("id");
         const nuovaQty = parseInt($(this).data("qty")) - 1;
@@ -110,7 +107,6 @@ $(document).ready(function () {
         });
     }
 
-    // Rimuovi prodotto dal database
     $("#carrello-tbody").on("click", ".btn-delete", function () {
         const idProdotto = $(this).data("id");
         $.ajax({
@@ -127,7 +123,6 @@ $(document).ready(function () {
         });
     });
 
-    // Checkout reale: crea l'ordine nel DB, svuota il carrello e porta allo storico ordini
     $("#btn-checkout").on("click", function () {
         $.ajax({
             type: "POST",
@@ -136,7 +131,7 @@ $(document).ready(function () {
             success: function (xml) {
                 const orderId = $(xml).find("id").first().text();
                 alert("Ordine #" + orderId + " confermato con successo!");
-                window.location.href = "ordini.html";
+                window.location.href = "orders.html";
             },
             error: function () {
                 alert("Errore durante il checkout. Assicurati che il carrello non sia vuoto.");

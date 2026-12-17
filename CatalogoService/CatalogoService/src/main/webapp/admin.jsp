@@ -66,7 +66,7 @@
         <label>Marca</label><input type="text" name="brand" required>
         <label>Descrizione</label><input type="text" name="description" required>
         <label>Prezzo (€)</label><input type="number" step="0.01" name="price" required>
-        <label>Percorso Immagine</label><input type="text" name="image" value="immagini/default.jpg" required>
+        <label>Percorso Immagine</label><input type="text" name="image" value="images/default.jpg" required>
         <label>Disponibilità</label>
         <select name="availability">
             <option value="Disponibile">Disponibile</option>

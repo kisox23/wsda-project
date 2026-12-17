@@ -7,8 +7,8 @@ import java.io.IOException;
 @WebServlet("/auth")
 public class AuthServlet extends HttpServlet {
 
-    private static final String ADMIN_USER = "admin";
-    private static final String ADMIN_PASS = "admin123";
+    private static final String ADMIN_USER = util.ConfigLoader.get("admin.username");
+    private static final String ADMIN_PASS = util.ConfigLoader.get("admin.password");
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {

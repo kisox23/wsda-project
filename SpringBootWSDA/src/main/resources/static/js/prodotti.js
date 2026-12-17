@@ -29,7 +29,7 @@ $(document).ready(function () {
     $.ajax({
       type: "GET",
       url: CATALOG_API_URL,
-      data: { categoria: categoriaIniziale },
+      data: { categoria: XMLFile },
       dataType: "xml",
       success: function (xml) {
         prodottiAttuali = []; // reset dei prodotti 
@@ -137,7 +137,7 @@ $(document).ready(function () {
     prodottoModal = prodotto;
 
     $("#modal-img").attr("src", prodotto.immagine).attr("alt", prodotto.nome);
-    $("#modal-title").text(prodotto.nome);
+    $(".modal-title").text(prodotto.nome);
     $("#modal-brand").text("Marca: " + prodotto.marca);
     $("#modal-desc").text(prodotto.descrizione);
     $("#modal-price").text("€ " + prodotto.prezzo.toFixed(2));
@@ -188,12 +188,12 @@ $(document).ready(function () {
   }
 
   function calcolaEAggiornaBadge(xml) {
-    let totalePezzi = 0;
-    $(xml).find("elemento").each(function () {
-      totalePezzi += parseInt($(this).find("quantita").text()) || 0;
-    });
-    $("#cart-count-badge").text(totalePezzi);
-  }
+  let totalePezzi = 0;
+  $(xml).find("element").each(function () {
+    totalePezzi += parseInt($(this).find("quantity").text()) || 0;
+  });
+  $("#cart-count-badge").text(totalePezzi);
+}
   
   aggiornaBadgeCarrello();
 });

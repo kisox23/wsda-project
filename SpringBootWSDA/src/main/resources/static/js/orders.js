@@ -1,11 +1,10 @@
 $(document).ready(function () {
-
     $.ajax({
         type: "GET",
         url: "/api/orders",
         dataType: "xml",
         success: function (xml) {
-            const $ordini = $(xml).find("ordine");
+            const $ordini = $(xml).find("order");
             const $container = $("#ordini-list");
             const $emptyMsg = $("#orders-empty-msg");
 
@@ -16,15 +15,15 @@ $(document).ready(function () {
 
             $ordini.each(function () {
                 const id = $(this).find("id").first().text();
-                const data = $(this).find("data").first().text().replace("T", " ").substring(0, 16);
-                const totale = parseFloat($(this).find("totale").first().text()).toFixed(2);
-                const stato = $(this).find("stato").first().text();
+                const data = $(this).find("date").first().text().replace("T", " ").substring(0, 16);
+                const totale = parseFloat($(this).find("total").first().text()).toFixed(2);
+                const stato = $(this).find("state").first().text();
 
                 let righeProdotti = "";
-                $(this).find("elemento").each(function () {
-                    const nome = $(this).find("nome").text();
-                    const qty = $(this).find("quantita").text();
-                    const prezzo = parseFloat($(this).find("prezzoUnitario").text()).toFixed(2);
+                $(this).find("element").each(function () {
+                    const nome = $(this).find("name").text();
+                    const qty = $(this).find("quantity").text();
+                    const prezzo = parseFloat($(this).find("unit_price").text()).toFixed(2);
                     righeProdotti += `<li>${qty}x <strong>${nome}</strong> (€ ${prezzo} cad.)</li>`;
                 });
 

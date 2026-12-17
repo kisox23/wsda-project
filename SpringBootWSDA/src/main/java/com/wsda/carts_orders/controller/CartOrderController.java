@@ -175,9 +175,9 @@ public class CartOrderController {
                 productNode = productNode.get(0);
             }
 
-            String name = productNode.path("prodotto").asText("Prodotto #" + productID);
-            double price = productNode.path("prezzo").asDouble(0.0);
-            String image = productNode.path("immagine").asText("immagini/default.jpg");
+            String name = productNode.path("nome").asText("Prodotto #" + productID);
+	    double price = productNode.path("prezzo").asDouble(0.0);
+	    String image = productNode.path("immagine").asText("images/cart.png");
 
             return new ProductInfo(name, price, image);
         } catch (Exception e) {
