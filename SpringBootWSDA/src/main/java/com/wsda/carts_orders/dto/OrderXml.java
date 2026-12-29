@@ -2,9 +2,11 @@ package com.wsda.carts_orders.dto;
 
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 import com.wsda.carts_orders.model.Order;
 import java.util.List;
 
+@JacksonXmlRootElement(localName = "order")
 public class OrderXml {
 
     @JacksonXmlProperty(localName = "id")
@@ -20,7 +22,7 @@ public class OrderXml {
     private String state;
 
     @JacksonXmlElementWrapper(useWrapping = false)
-    @JacksonXmlProperty(localName = "element")
+    @JacksonXmlProperty(localName = "elemento")
     private List<CartItemXml> items;
 
     public OrderXml() {}
