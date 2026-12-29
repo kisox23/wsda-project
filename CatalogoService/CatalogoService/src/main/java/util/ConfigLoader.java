@@ -10,8 +10,8 @@ public final class ConfigLoader {
     private static final Properties PROPERTIES = new Properties();
 
     static {
-        // La configurazione reale resta fuori dal repository e dal WAR.
-        // Per indicare un percorso diverso usare CATALOGO_CONFIG.
+        // Prima prova un file esterno al WAR, specificato con CATALOGO_CONFIG
+        // oppure presente nella directory di lavoro del processo.
         String configuredPath = System.getenv("CATALOGO_CONFIG");
         Path configPath = Path.of(
                 configuredPath == null || configuredPath.isBlank()
@@ -19,12 +19,28 @@ public final class ConfigLoader {
                         : configuredPath
         );
 
+        boolean loaded = false;
         if (Files.isRegularFile(configPath)) {
             try (InputStream input = Files.newInputStream(configPath)) {
                 PROPERTIES.load(input);
+                loaded = true;
             } catch (IOException e) {
                 throw new ExceptionInInitializerError(
                         "Impossibile leggere il file di configurazione: " + configPath
+                );
+            }
+        }
+
+        // Fallback utile per la consegna: il file locale puo stare in src/main/resources.
+        if (!loaded) {
+            try (InputStream input = ConfigLoader.class.getClassLoader()
+                    .getResourceAsStream("config.properties")) {
+                if (input != null) {
+                    PROPERTIES.load(input);
+                }
+            } catch (IOException e) {
+                throw new ExceptionInInitializerError(
+                        "Impossibile leggere config.properties dalle risorse"
                 );
             }
         }
