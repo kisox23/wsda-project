@@ -1,0 +1,7 @@
+# Copiare questo file in config.properties (non versionare il file reale).
+# Il percorso puo essere indicato con la variabile d'ambiente CATALOGO_CONFIG.
+db.url=jdbc:h2:file:~/products_db;AUTO_SERVER=TRUE
+db.user=sa
+db.password=
+admin.username=INSERIRE_USERNAME
+admin.password=INSERIRE_PASSWORD_FORTE
