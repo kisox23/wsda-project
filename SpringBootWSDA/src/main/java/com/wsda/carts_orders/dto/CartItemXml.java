@@ -6,24 +6,23 @@ import com.wsda.carts_orders.model.OrderDetail;
 
 public class CartItemXml {
 
-    @JacksonXmlProperty(localName = "product_id")
+    @JacksonXmlProperty(localName = "idProdotto")
     private Long productID;
 
-    @JacksonXmlProperty(localName = "name")
+    @JacksonXmlProperty(localName = "nome")
     private String name;
 
-    @JacksonXmlProperty(localName = "unit_price")
+    @JacksonXmlProperty(localName = "prezzoUnitario")
     private Double unitPrice;
 
-    @JacksonXmlProperty(localName = "quantity")
+    @JacksonXmlProperty(localName = "quantita")
     private Integer quantity;
 
-    @JacksonXmlProperty(localName = "image")
+    @JacksonXmlProperty(localName = "immagine")
     private String image;
 
     public CartItemXml() {}
 
-    // Converte una riga del carrello (CartElement) in elemento XML
     public CartItemXml(CartElement element) {
         this.productID = element.getProductID();
         this.name = element.getName();
@@ -32,7 +31,6 @@ public class CartItemXml {
         this.image = element.getImage();
     }
 
-    // Converte una riga di un ordine passato (OrderDetail) in elemento XML
     public CartItemXml(OrderDetail detail) {
         this.productID = detail.getProductID();
         this.name = detail.getName();
