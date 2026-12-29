@@ -1,51 +1,103 @@
 $(document).ready(function () {
+    const $container = $("#ordini-list");
+
     $.ajax({
         type: "GET",
         url: "/api/orders",
         dataType: "xml",
         success: function (xml) {
             const $ordini = $(xml).find("order");
-            const $container = $("#ordini-list");
-            const $emptyMsg = $("#orders-empty-msg");
-
             if ($ordini.length === 0) {
-                $emptyMsg.removeClass("hidden");
+                $("#orders-empty-msg").removeClass("hidden");
                 return;
             }
 
             $ordini.each(function () {
-                const id = $(this).find("id").first().text();
-                const data = $(this).find("date").first().text().replace("T", " ").substring(0, 16);
-                const totale = parseFloat($(this).find("total").first().text()).toFixed(2);
-                const stato = $(this).find("state").first().text();
+                const $ordine = $(this);
+                const id = $ordine.children("id").first().text();
+                const data = $ordine.children("date").first().text()
+                    .replace("T", " ").substring(0, 16);
+                const totale = Number($ordine.children("total").first().text());
+                const stato = $ordine.children("state").first().text();
+                const prodotti = [];
 
-                let righeProdotti = "";
-                $(this).find("element").each(function () {
-                    const nome = $(this).find("name").text();
-                    const qty = $(this).find("quantity").text();
-                    const prezzo = parseFloat($(this).find("unit_price").text()).toFixed(2);
-                    righeProdotti += `<li>${qty}x <strong>${nome}</strong> (€ ${prezzo} cad.)</li>`;
+                $ordine.children("elemento").each(function () {
+                    const $elemento = $(this);
+                    const prodotto = {
+                        id: parseInt($elemento.children("idProdotto").text(), 10),
+                        nome: $elemento.children("nome").text(),
+                        prezzo: Number($elemento.children("prezzoUnitario").text()),
+                        quantita: parseInt($elemento.children("quantita").text(), 10),
+                        immagine: $elemento.children("immagine").text()
+                    };
+                    prodotti.push(prodotto);
                 });
 
-                const orderCard = `
-                    <div class="controls-bar" style="flex-direction: column; align-items: flex-start;">
-                        <div style="display: flex; justify-content: space-between; width: 100%; border-bottom: 1px solid #eee; padding-bottom: 8px;">
-                            <span><strong>Ordine #${id}</strong> — ${data}</span>
-                            <span class="status-tag Disponibile">${stato}</span>
-                        </div>
-                        <ul style="margin: 10px 0 10px 20px;">
-                            ${righeProdotti}
-                        </ul>
-                        <div style="align-self: flex-end; font-weight: bold; color: #1a73e8;">
-                            Totale Pagato: € ${totale}
-                        </div>
-                    </div>
-                `;
-                $container.append(orderCard);
+                // Il contenuto proveniente dal DB viene inserito come testo, non interpretato come HTML.
+                const $card = $("<section>").addClass("controls-bar order-card")
+                    .css({ flexDirection: "column", alignItems: "stretch" });
+                const $header = $("<div>").css({
+                    display: "flex", justifyContent: "space-between", width: "100%",
+                    borderBottom: "1px solid #eee", paddingBottom: "8px"
+                });
+                $("<strong>").text("Ordine #" + id + " — " + data).appendTo($header);
+                $("<span>").addClass("status-tag Disponibile").text(stato).appendTo($header);
+                $card.append($header);
+
+                const $list = $("<ul>").css({ margin: "10px 0 10px 20px" });
+                prodotti.forEach(prodotto => {
+                    $("<li>").text(
+                        prodotto.quantita + " × " + prodotto.nome +
+                        " (€ " + prodotto.prezzo.toFixed(2) + " cad.)"
+                    ).appendTo($list);
+                });
+                $card.append($list);
+                $("<div>").css({ alignSelf: "flex-end", fontWeight: "bold" })
+                    .text("Totale pagato: € " + totale.toFixed(2)).appendTo($card);
+
+                if (prodotti.length > 0) {
+                    $("<button>").attr("type", "button")
+                        .addClass("btn btn-primary btn-reorder")
+                        .text("Aggiungi nuovamente al carrello")
+                        .data("products", prodotti)
+                        .appendTo($card);
+                }
+
+                $container.append($card);
             });
         },
         error: function () {
             alert("Errore nel caricamento dello storico ordini.");
         }
+    });
+
+    // Aggiunge al carrello tutti i prodotti dell'ordine, mantenendo le quantità acquistate.
+    $container.on("click", ".btn-reorder", function () {
+        const products = $(this).data("products") || [];
+        const $button = $(this).prop("disabled", true);
+        let index = 0;
+
+        function addNextProduct() {
+            if (index >= products.length) {
+                alert("I prodotti dell'ordine sono stati aggiunti al carrello.");
+                window.location.href = "cart.html";
+                return;
+            }
+
+            const product = products[index++];
+            $.ajax({
+                type: "POST",
+                url: "/api/cart/add",
+                data: { productID: product.id, quantity: product.quantita },
+                dataType: "xml",
+                success: addNextProduct,
+                error: function () {
+                    $button.prop("disabled", false);
+                    alert("Non è stato possibile aggiungere tutti i prodotti. Controlla il carrello.");
+                }
+            });
+        }
+
+        if (products.length > 0) addNextProduct();
     });
 });
