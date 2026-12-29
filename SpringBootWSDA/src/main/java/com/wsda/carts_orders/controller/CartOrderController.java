@@ -48,7 +48,8 @@ public class CartOrderController {
 
     // 1. LEGGI IL CARRELLO CORRENTE (GET /api/cart)
     @GetMapping(value = "/cart", produces = MediaType.APPLICATION_XML_VALUE)
-    public CartXml getCart(@RequestParam(defaultValue = "1") Long userID) {
+    public CartXml getCart() {
+        Long userID = DEFAULT_USER_ID;
         List<CartItemXml> items = cartRepo.findByUserID(userID).stream()
                 .map(CartItemXml::new)
                 .toList();
@@ -59,8 +60,12 @@ public class CartOrderController {
     @PostMapping(value = "/cart/add", produces = MediaType.APPLICATION_XML_VALUE)
     public CartXml addToCart(
             @RequestParam Long productID,
-            @RequestParam(defaultValue = "1") Integer quantity,
-            @RequestParam(defaultValue = "1") Long userID) {
+            @RequestParam(defaultValue = "1") Integer quantity) {
+
+        Long userID = DEFAULT_USER_ID;
+        if (quantity == null || quantity <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Quantity must be positive");
+        }
 
         Optional<CartElement> existing = cartRepo.findByUserIDAndProductID(userID, productID);
 
@@ -83,16 +88,16 @@ public class CartOrderController {
             cartRepo.save(newElement);
         }
 
-        return getCart(userID);
+        return getCart();
     }
 
     // 3. AGGIORNA QUANTITÀ DI UN ARTICOLO (POST /api/cart/update)
     @PostMapping(value = "/cart/update", produces = MediaType.APPLICATION_XML_VALUE)
     public CartXml updateQuantity(
             @RequestParam Long productID,
-            @RequestParam Integer quantity,
-            @RequestParam(defaultValue = "1") Long userID) {
+            @RequestParam Integer quantity) {
 
+        Long userID = DEFAULT_USER_ID;
         CartElement element = cartRepo.findByUserIDAndProductID(userID, productID)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not in cart"));
 
@@ -103,25 +108,26 @@ public class CartOrderController {
             cartRepo.save(element);
         }
 
-        return getCart(userID);
+        return getCart();
     }
 
     // 4. RIMUOVI UN ARTICOLO DAL CARRELLO (POST /api/cart/remove)
     @PostMapping(value = "/cart/remove", produces = MediaType.APPLICATION_XML_VALUE)
     public CartXml removeFromCart(
-            @RequestParam Long productID,
-            @RequestParam(defaultValue = "1") Long userID) {
+            @RequestParam Long productID) {
 
+        Long userID = DEFAULT_USER_ID;
         cartRepo.findByUserIDAndProductID(userID, productID)
                 .ifPresent(cartRepo::delete);
 
-        return getCart(userID);
+        return getCart();
     }
 
     // 5. CHECKOUT: TRASFORMA IL CARRELLO IN ORDINE E SVUOTA IL CARRELLO (POST /api/orders/checkout)
     @PostMapping(value = "/orders/checkout", produces = MediaType.APPLICATION_XML_VALUE)
     @Transactional
-    public OrderXml checkout(@RequestParam(defaultValue = "1") Long userID) {
+    public OrderXml checkout() {
+        Long userID = DEFAULT_USER_ID;
         List<CartElement> cartElements = cartRepo.findByUserID(userID);
 
         if (cartElements.isEmpty()) {
@@ -153,7 +159,8 @@ public class CartOrderController {
 
     // 6. STORICO ORDINI DELL'UTENTE (GET /api/orders)
     @GetMapping(value = "/orders", produces = MediaType.APPLICATION_XML_VALUE)
-    public OrdersXml getOrders(@RequestParam(defaultValue = "1") Long userID) {
+    public OrdersXml getOrders() {
+        Long userID = DEFAULT_USER_ID;
         List<OrderXml> orders = orderRepo.findByUserIDOrderByOrderDateDesc(userID).stream()
                 .map(OrderXml::new)
                 .toList();
