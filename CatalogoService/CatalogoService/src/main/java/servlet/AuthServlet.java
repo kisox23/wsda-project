@@ -15,7 +15,17 @@ public class AuthServlet extends HttpServlet {
         String user = req.getParameter("username");
         String pass = req.getParameter("password");
 
-        if (ADMIN_USER.equals(user) && ADMIN_PASS.equals(pass)) {
+        boolean credentialsConfigured =
+                ADMIN_USER != null && !ADMIN_USER.isBlank()
+                && ADMIN_PASS != null && !ADMIN_PASS.isBlank();
+
+        if (credentialsConfigured && ADMIN_USER.equals(user) && ADMIN_PASS.equals(pass)) {
+            // Ruota la sessione dopo l'autenticazione per ridurre il rischio di session fixation.
+            HttpSession oldSession = req.getSession(false);
+            if (oldSession != null) {
+                oldSession.invalidate();
+            }
+
             HttpSession session = req.getSession(true);
             session.setAttribute("loggedIn", true);
             resp.sendRedirect(req.getContextPath() + "/admin");
