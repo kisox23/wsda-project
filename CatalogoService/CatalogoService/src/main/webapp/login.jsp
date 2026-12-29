@@ -16,7 +16,7 @@
 <div class="box">
     <h2>Area Amministratore</h2>
     <% if ("1".equals(request.getParameter("error"))) { %>
-        <p class="err">Credenziali non valide (usa admin / admin123)</p>
+        <p class="err">Credenziali non valide.</p>
     <% } %>
     <form action="${pageContext.request.contextPath}/auth" method="post">
         <label>Username</label>
