@@ -1,5 +1,4 @@
 $(document).ready(function () {
-
     caricaCarrello();
 
     function caricaCarrello() {
@@ -7,9 +6,7 @@ $(document).ready(function () {
             type: "GET",
             url: "/api/cart",
             dataType: "xml",
-            success: function (xml) {
-                renderizzaCarrelloDaXml(xml);
-            },
+            success: renderizzaCarrelloDaXml,
             error: function (xhr, status, error) {
                 console.error("Errore nel caricamento del carrello:", status, error);
                 alert("Impossibile caricare il carrello dal server.");
@@ -20,13 +17,13 @@ $(document).ready(function () {
     function renderizzaCarrelloDaXml(xml) {
         const elementiCarrello = [];
 
-        $(xml).find("element").each(function () {
+        $(xml).find("elemento").each(function () {
             elementiCarrello.push({
-                idProdotto: parseInt($(this).find("product_id").text()),
-                nome: $(this).find("name").text(),
-                prezzoUnitario: parseFloat($(this).find("unit_price").text()),
-                quantita: parseInt($(this).find("quantity").text()),
-                immagine: $(this).find("image").text()
+                idProdotto: parseInt($(this).find("idProdotto").text(), 10),
+                nome: $(this).find("nome").text(),
+                prezzoUnitario: parseFloat($(this).find("prezzoUnitario").text()),
+                quantita: parseInt($(this).find("quantita").text(), 10),
+                immagine: $(this).find("immagine").text()
             });
         });
 
@@ -34,7 +31,6 @@ $(document).ready(function () {
         const $container = $("#carrello-container");
         const $summary = $("#carrello-summary");
         const $emptyMsg = $("#cart-empty-msg");
-
         $tbody.empty();
 
         if (elementiCarrello.length === 0) {
@@ -54,42 +50,38 @@ $(document).ready(function () {
             const totaleParziale = item.prezzoUnitario * item.quantita;
             totaleComplessivo += totaleParziale;
 
-            const rowHTML = `
-                <tr data-id="${item.idProdotto}">
-                    <td class="cart-item-info">
-                        <img src="${item.immagine}" alt="${item.nome}" class="cart-item-thumb">
-                        <span class="cart-item-name">${item.nome}</span>
-                    </td>
-                    <td>€ ${item.prezzoUnitario.toFixed(2)}</td>
-                    <td>
-                        <div class="qty-controls">
-                            <button class="btn-qty btn-minus" data-id="${item.idProdotto}" data-qty="${item.quantita}">-</button>
-                            <span class="qty-value">${item.quantita}</span>
-                            <button class="btn-qty btn-plus" data-id="${item.idProdotto}" data-qty="${item.quantita}">+</button>
-                        </div>
-                    </td>
-                    <td class="item-subtotal">€ ${totaleParziale.toFixed(2)}</td>
-                    <td>
-                        <button class="btn-delete" data-id="${item.idProdotto}">Rimuovi</button>
-                    </td>
-                </tr>
-            `;
-            $tbody.append(rowHTML);
+            // Costruiamo il DOM usando .text() per non interpretare i dati dei prodotti come HTML.
+            const $row = $("<tr>").attr("data-id", item.idProdotto);
+            const $info = $("<td>").addClass("cart-item-info");
+            $("<img>").attr({ src: item.immagine, alt: item.nome }).addClass("cart-item-thumb").appendTo($info);
+            $("<span>").addClass("cart-item-name").text(item.nome).appendTo($info);
+            $row.append($info);
+            $row.append($("<td>").text("€ " + item.prezzoUnitario.toFixed(2)));
+
+            const $qtyControls = $("<div>").addClass("qty-controls");
+            $("<button>").attr({ type: "button", "data-id": item.idProdotto, "data-qty": item.quantita })
+                .addClass("btn-qty btn-minus").text("-").appendTo($qtyControls);
+            $("<span>").addClass("qty-value").text(item.quantita).appendTo($qtyControls);
+            $("<button>").attr({ type: "button", "data-id": item.idProdotto, "data-qty": item.quantita })
+                .addClass("btn-qty btn-plus").text("+").appendTo($qtyControls);
+            $row.append($("<td>").append($qtyControls));
+            $row.append($("<td>").addClass("item-subtotal").text("€ " + totaleParziale.toFixed(2)));
+
+            const $remove = $("<button>").attr({ type: "button", "data-id": item.idProdotto })
+                .addClass("btn-delete").text("Rimuovi");
+            $row.append($("<td>").append($remove));
+            $tbody.append($row);
         });
 
         $("#totale-complessivo").text("€ " + totaleComplessivo.toFixed(2));
     }
 
     $("#carrello-tbody").on("click", ".btn-plus", function () {
-        const idProdotto = $(this).data("id");
-        const nuovaQty = parseInt($(this).data("qty")) + 1;
-        aggiornaQuantitaServer(idProdotto, nuovaQty);
+        aggiornaQuantitaServer($(this).data("id"), parseInt($(this).data("qty"), 10) + 1);
     });
 
     $("#carrello-tbody").on("click", ".btn-minus", function () {
-        const idProdotto = $(this).data("id");
-        const nuovaQty = parseInt($(this).data("qty")) - 1;
-        aggiornaQuantitaServer(idProdotto, nuovaQty);
+        aggiornaQuantitaServer($(this).data("id"), parseInt($(this).data("qty"), 10) - 1);
     });
 
     function aggiornaQuantitaServer(idProdotto, nuovaQuantita) {
@@ -98,9 +90,7 @@ $(document).ready(function () {
             url: "/api/cart/update",
             data: { productID: idProdotto, quantity: nuovaQuantita },
             dataType: "xml",
-            success: function (xml) {
-                renderizzaCarrelloDaXml(xml);
-            },
+            success: renderizzaCarrelloDaXml,
             error: function () {
                 alert("Errore durante l'aggiornamento della quantità.");
             }
@@ -108,15 +98,12 @@ $(document).ready(function () {
     }
 
     $("#carrello-tbody").on("click", ".btn-delete", function () {
-        const idProdotto = $(this).data("id");
         $.ajax({
             type: "POST",
             url: "/api/cart/remove",
-            data: { productID: idProdotto },
+            data: { productID: $(this).data("id") },
             dataType: "xml",
-            success: function (xml) {
-                renderizzaCarrelloDaXml(xml);
-            },
+            success: renderizzaCarrelloDaXml,
             error: function () {
                 alert("Errore durante la rimozione del prodotto.");
             }
@@ -124,16 +111,19 @@ $(document).ready(function () {
     });
 
     $("#btn-checkout").on("click", function () {
+        const $button = $(this).prop("disabled", true);
         $.ajax({
             type: "POST",
             url: "/api/orders/checkout",
             dataType: "xml",
             success: function (xml) {
                 const orderId = $(xml).find("id").first().text();
-                alert("Ordine #" + orderId + " confermato con successo!");
-                window.location.href = "orders.html";
+                const total = $(xml).find("total").first().text();
+                window.location.href = "conferma.html?id=" +
+                    encodeURIComponent(orderId) + "&total=" + encodeURIComponent(total);
             },
             error: function () {
+                $button.prop("disabled", false);
                 alert("Errore durante il checkout. Assicurati che il carrello non sia vuoto.");
             }
         });
