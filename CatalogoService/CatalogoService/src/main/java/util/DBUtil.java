@@ -4,9 +4,9 @@ import java.sql.*;
 
 public class DBUtil {
 
-    private static final String JDBC_URL = ConfigLoader.get("db.url");
-    private static final String JDBC_USER = ConfigLoader.get("db.user");
-    private static final String JDBC_PASS = ConfigLoader.get("db.password");
+    private static final String JDBC_URL = ConfigLoader.getOrDefault("db.url", "jdbc:h2:file:~/products_db;AUTO_SERVER=TRUE");
+    private static final String JDBC_USER = ConfigLoader.getOrDefault("db.user", "sa");
+    private static final String JDBC_PASS = ConfigLoader.getOrDefault("db.password", "");
 
     static {
         try {
