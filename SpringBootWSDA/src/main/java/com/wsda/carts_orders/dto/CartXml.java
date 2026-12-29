@@ -5,11 +5,11 @@ import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 import java.util.List;
 
-@JacksonXmlRootElement(localName = "cart")
+@JacksonXmlRootElement(localName = "carrello")
 public class CartXml {
 
     @JacksonXmlElementWrapper(useWrapping = false)
-    @JacksonXmlProperty(localName = "element")
+    @JacksonXmlProperty(localName = "elemento")
     private List<CartItemXml> items;
 
     public CartXml() {}
