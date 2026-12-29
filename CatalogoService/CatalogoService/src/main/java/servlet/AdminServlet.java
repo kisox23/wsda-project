@@ -32,10 +32,10 @@ public class AdminServlet extends HttpServlet {
                 Long id = Long.parseLong(req.getParameter("id"));
                 Product p = productDAO.findById(id).orElseThrow();
                 req.setAttribute("product", p);
-                req.getRequestDispatcher("/edit.jsp").forward(req, resp);
+                req.getRequestDispatcher("/WEB-INF/views/edit.jsp").forward(req, resp);
             } else {
                 req.setAttribute("products", productDAO.findAll());
-                req.getRequestDispatcher("/admin.jsp").forward(req, resp);
+                req.getRequestDispatcher("/WEB-INF/views/admin.jsp").forward(req, resp);
             }
         } catch (SQLException e) {
             throw new ServletException(e);
