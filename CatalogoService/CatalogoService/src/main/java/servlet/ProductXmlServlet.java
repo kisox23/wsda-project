@@ -44,7 +44,7 @@ public class ProductXmlServlet extends HttpServlet {
             } else {
                 // Caso 2: Richiesta catalogo per categoria dal Browser (?categoria=elettronica)
                 String category = (categoryParam != null && !categoryParam.isBlank()) ? categoryParam : "elettronica";
-                List<Product> products = productDAO.findByCategoryRandom5(category);
+                List<Product> products = productDAO.findByCategoryRandom(category);
 
                 out.println("<prodotti categoria=\"" + escapeXml(category) + "\">");
                 for (Product p : products) {
