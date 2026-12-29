@@ -10,8 +10,8 @@ import java.util.Optional;
 
 public class ProductDAO {
 
-    public List<Product> findByCategoryRandom5(String category) throws SQLException {
-        String sql = "SELECT * FROM products WHERE LOWER(category) = LOWER(?) ORDER BY RAND() LIMIT 5";
+    public List<Product> findByCategoryRandom(String category) throws SQLException {
+        String sql = "SELECT * FROM products WHERE LOWER(category) = LOWER(?) ORDER BY RAND() LIMIT 3";
         List<Product> list = new ArrayList<>();
         try (Connection conn = DBUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
